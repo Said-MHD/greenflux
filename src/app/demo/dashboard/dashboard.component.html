@@ -1,0 +1,40 @@
+<div class="logo-container">
+  <img src="assets/images/green-flux.png" alt="Green Flux Logo" class="green-flux-logo" />
+</div>
+
+<div class="about-us mt-5">
+  <img src="assets/images/sap-mm-pm.jpg" alt="SAP MM/PM" class="sap-image" />
+
+  <p class="about-text">
+    <strong>About Us:</strong> We are a dedicated SAP MM/PM project team focused on sustainable inventory management, efficient maintenance planning, and green operational excellence.
+  </p>
+</div>
+<div *ngIf="!isLoggedIn">
+  <h2>Welcome to Green Flux</h2>
+  <p>Please sign in to view your dashboard.</p>
+</div>
+<div *ngIf="!isLoggedIn" class="not-logged-in-message">
+  <p>Please log in to see the dashboards.</p>
+</div>
+<div *ngIf="isLoggedIn">
+  <h2>Welcome to the {{ userRole }} Dashboard</h2>
+
+  <!-- Display Power BI report based on role -->
+  <iframe 
+    *ngIf="powerBiUrl"
+    [src]="powerBiUrl"
+    title="Power BI Dashboard"
+    width="1200" 
+    height="700" 
+    frameborder="0" 
+    allowfullscreen="true">
+  </iframe>
+
+  <!-- Logout button -->
+  <button (click)="logout()" class="btn btn-danger mt-4">Logout</button>
+</div>
+
+<ng-template #guestWelcome>
+  <h2>Welcome to Green Flux</h2>
+</ng-template>
+
