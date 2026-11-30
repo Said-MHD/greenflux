@@ -1,41 +1,42 @@
-import { Component } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
-import { NgIf } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { NgFor, NgIf } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService, DEMO_ACCOUNTS } from '../../../../core/auth.service';
 
 @Component({
   selector: 'app-auth-signin',
   standalone: true,
-  imports: [NgIf, FormsModule, RouterModule], // ✅ Add this line
+  imports: [NgIf, NgFor, FormsModule, RouterModule],
   templateUrl: './auth-signin.component.html',
   styleUrls: ['./auth-signin.component.scss']
 })
 export class AuthSigninComponent {
-  username: string = '';
-  password: string = '';
-  errorMessage: string = '';
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
-  // List of hardcoded users and their roles
-  users = [
-    { username: 'maintenancemanager@gmail.com', password: '1234', role: 'Maintenance Manager' },
-    { username: 'emissionefficiencyengineer@gmail.com', password: '1234', role: 'Emission Efficiency Engineer' },
-    { username: 'energyefficiencyengineer@gmail.com', password: '1234', role: 'Energy Efficiency Engineer' }
-  ];
+  username = '';
+  password = '';
+  errorMessage = '';
+  readonly demo = DEMO_ACCOUNTS;
 
-  constructor(private router: Router) {}
+  fill(account: { username: string; password: string }): void {
+    this.username = account.username;
+    this.password = account.password;
+    this.errorMessage = '';
+  }
 
-  login() {
-    // Find the user based on entered username and password
-    const user = this.users.find(
-      u => u.username === this.username && u.password === this.password
-    );
-
-    if (user) {
-      // Store the user and role in localStorage for future reference
-      localStorage.setItem('user', JSON.stringify(user));
-      this.router.navigate(['/dashboard']); // Redirect to dashboard
-    } else {
-      this.errorMessage = 'Invalid username or password'; // Show error message
+  login(): void {
+    if (!this.username.trim() || !this.password) {
+      this.errorMessage = 'Enter your e-mail and password.';
+      return;
     }
+    if (!this.auth.login(this.username, this.password)) {
+      this.errorMessage = 'Invalid e-mail or password.';
+      return;
+    }
+    const next = this.route.snapshot.queryParamMap.get('next');
+    this.router.navigateByUrl(next && next.startsWith('/') && !next.startsWith('//') ? next : '/report');
   }
 }

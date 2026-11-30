@@ -1,0 +1,21 @@
+<div class="gf-report-head">
+  <div>
+    <span class="gf-kicker"><i [class]="info()?.icon"></i> {{ info()?.title }} report</span>
+    <h1 class="gf-report-title">{{ info()?.role }}</h1>
+    <p class="text-muted mb-0">{{ info()?.summary }}</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a *ngIf="info()" [href]="info()!.reportUrl" target="_blank" rel="noopener" class="btn btn-outline-success">Open in Power BI</a>
+    <button type="button" class="btn btn-outline-danger" (click)="logout()">Sign out</button>
+  </div>
+</div>
+
+<div class="card gf-frame-card">
+  <div class="gf-frame">
+    <iframe *ngIf="url()" [src]="url()" title="Power BI report — {{ info()?.role }}" allowfullscreen="true" loading="lazy"></iframe>
+  </div>
+  <p class="gf-note">
+    <i class="feather icon-info"></i>
+    The report is served by Power BI: if it asks you to sign in, use your organisation account.
+  </p>
+</div>

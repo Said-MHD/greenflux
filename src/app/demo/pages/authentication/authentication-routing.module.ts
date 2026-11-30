@@ -1,28 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { guestGuard } from '../../../core/auth.guard';
+
 const routes: Routes = [
   {
-    path: '',
-    children: [
-      {
-        path: 'signin',
-        loadComponent: () =>
-          import('./auth-signin/auth-signin.component').then(m => m.AuthSigninComponent),
-      },
-      {
-        path: 'signup',
-        loadComponent: () =>
-          import('./auth-signup/auth-signup.component').then(m => m.AuthSignupComponent),
-      },
-      // Add more routes here as needed
-    ],
+    path: 'signin',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./auth-signin/auth-signin.component').then((m) => m.AuthSigninComponent)
   },
-  // You can add a redirect or other paths here if needed
-  { path: '**', redirectTo: 'signin' }, // Redirect unknown routes to signin
+  { path: '**', redirectTo: 'signin' }
 ];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],
-  exports: [RouterModule],
+  exports: [RouterModule]
 })
 export class AuthenticationRoutingModule {}

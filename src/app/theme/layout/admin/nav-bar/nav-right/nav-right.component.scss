@@ -1,0 +1,7 @@
+﻿
+.gf-nav-right { padding-right: 16px; }
+.gf-user { display: flex; align-items: center; gap: 8px; }
+.gf-user-text { display: flex; flex-direction: column; line-height: 1.2; }
+.gf-user-text small { color: #6b7280; }
+@media (max-width: 576px) { .gf-user-text small { display: none; } }
+

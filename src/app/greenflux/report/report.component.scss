@@ -1,0 +1,8 @@
+.gf-report-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.gf-kicker { display: inline-flex; gap: 6px; align-items: center; color: #15803d; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+.gf-report-title { font-size: 28px; font-weight: 800; margin: 4px 0; color: #14532d; }
+.gf-frame-card { padding: 12px; }
+/* 16:9 responsive frame instead of a fixed 1200 × 700 size */
+.gf-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 420px; border-radius: 10px; overflow: hidden; background: #f3f4f6; }
+.gf-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.gf-note { margin: 10px 4px 0; color: #6b7280; font-size: 13px; display: flex; gap: 6px; align-items: center; }
